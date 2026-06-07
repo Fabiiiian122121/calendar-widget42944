@@ -1,0 +1,14 @@
+id: "calendar-widget"
+version: '1'
+displayName: "calendar-widget"
+description: |
+      Kalendarz
+implementation:
+  layout:
+    cols: 2
+    rows: 2
+  entryComponentName: "${HTML_TAG}"
+context:
+  schema: 'string'
+  table: 'string'
+prodReady: false

@@ -1,0 +1,87 @@
+<div class="calendar-widget">
+  <header class="calendar-header">
+    <div>
+      <p class="calendar-kicker">Kalendarz biznesowy</p>
+      <h1>Plan pracy</h1>
+      <p class="calendar-context">{{ context().schema }}.{{ context().table }}</p>
+    </div>
+
+    <div class="calendar-actions">
+      <button brnButton hlmBtn variant="outline" size="sm" type="button" (click)="previousMonth()" aria-label="Poprzedni miesiac">
+        &lt;
+      </button>
+      <span class="month-label">{{ monthLabel() }}</span>
+      <button brnButton hlmBtn variant="outline" size="sm" type="button" (click)="nextMonth()" aria-label="Nastepny miesiac">
+        &gt;
+      </button>
+    </div>
+  </header>
+
+  <section class="calendar-shell">
+    <div class="calendar-panel">
+      <div class="weekdays">
+        @for (day of weekDays; track day) {
+          <span>{{ day }}</span>
+        }
+      </div>
+
+      <div class="days-grid">
+        @for (day of calendarDays(); track day.date.toISOString()) {
+          <button
+            type="button"
+            class="day-cell"
+            [class.is-muted]="!day.isCurrentMonth"
+            [class.is-today]="day.isToday"
+            [class.is-selected]="day.isSelected"
+            (click)="selectDate(day.date)"
+          >
+            <span class="day-number">{{ day.dayNumber }}</span>
+            <span class="meeting-dots" aria-hidden="true">
+              @for (meeting of day.meetings.slice(0, 3); track meeting.id) {
+                <span [class]="meetingTypeClass(meeting.type)"></span>
+              }
+            </span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <aside class="agenda-panel">
+      <div>
+        <p class="agenda-kicker">Agenda dnia</p>
+        <h2>{{ selectedDayLabel() }}</h2>
+      </div>
+
+      <div class="agenda-list">
+        @for (meeting of selectedDayMeetings(); track meeting.id) {
+          <article class="agenda-item">
+            <div class="agenda-time">{{ meeting.time }}</div>
+            <div>
+              <div class="agenda-title">{{ meeting.title }}</div>
+              <div class="agenda-client">{{ meeting.client }}</div>
+            </div>
+            <span hlmBadge variant="outline" [class]="meetingTypeClass(meeting.type)">
+              {{ meetingTypeLabel(meeting.type) }}
+            </span>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <strong>Brak zaplanowanych spraw</strong>
+            <span>Dobry moment na prace operacyjna lub bufor dla zespolu.</span>
+          </div>
+        }
+      </div>
+
+      <div class="summary-strip">
+        <div>
+          <strong>{{ selectedDayMeetings().length }}</strong>
+          <span>wpisy</span>
+        </div>
+        <div>
+          <strong>4</strong>
+          <span>typy zdarzen</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+</div>
